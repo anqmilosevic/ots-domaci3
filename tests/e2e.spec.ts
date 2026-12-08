@@ -58,6 +58,7 @@ test('E2E - kupovina od logina do logouta', async ({ page }) => {
     })
 
     await test.step('Provera računice na pregledu porudžbine', async () => {
+        await expect(checkoutPage.itemPrices).toHaveCount(2)
         const prices = await checkoutPage.getItemPrices()
         const sum = prices.reduce((a, b) => a + b, 0)
 
